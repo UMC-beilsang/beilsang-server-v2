@@ -72,6 +72,22 @@ public class NotificationController {
         return new BaseResponse<>();
     }
 
+    @Operation(summary = "알림 삭제", description = "특정 알림을 삭제합니다.")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "알림 삭제 성공"),
+        @ApiResponse(responseCode = "400", description = "잘못된 요청/권한 없음/알림을 찾을 수 없음"),
+        @ApiResponse(responseCode = "401", description = "인증 실패")
+    })
+    @DeleteMapping("/{notificationId}")
+    public BaseResponse<Void> deleteNotification(
+        Authentication authentication,
+        @Parameter(description = "삭제할 알림의 ID") @PathVariable("notificationId") Long notificationId
+    ) {
+        Long memberId = (Long) authentication.getPrincipal();
+        appNotificationService.deleteNotification(memberId, notificationId);
+        return new BaseResponse<>();
+    }
+
     @PostMapping("/test-push")
     @Operation(summary = "iOS 푸시 알림 직접 테스트 API", description = "입력한 deviceToken으로 FCM 푸시 알림을 즉시 발송합니다.")
     public BaseResponse<String> testPushNotification(
