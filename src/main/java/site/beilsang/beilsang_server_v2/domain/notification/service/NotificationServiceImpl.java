@@ -46,4 +46,18 @@ public class NotificationServiceImpl implements NotificationService {
 
          notification.read();
     }
+
+    // 특정 알림 단건 삭제
+    @Override
+    @Transactional
+    public void deleteNotification(Long memberId, Long notificationId) {
+        AppNotification notification = notificationRepository.findById(notificationId)
+            .orElseThrow(() -> new BaseException(NOT_FOUND_NOTIFICATION));
+
+        if (!notification.getMember().getId().equals(memberId)) {
+            throw new BaseException(NO_PERMISSION_NOTIFICATION);
+        }
+
+        notificationRepository.delete(notification);
+    }
 }

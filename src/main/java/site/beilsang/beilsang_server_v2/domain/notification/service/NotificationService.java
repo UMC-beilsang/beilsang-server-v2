@@ -7,4 +7,5 @@ import site.beilsang.beilsang_server_v2.domain.notification.dto.res.Notification
 public interface NotificationService {
     Page<NotificationResponseDto> getNotifications(Long memberId, Pageable pageable);
     void readNotification(Long memberId, Long notificationId);
+    void deleteNotification(Long memberId, Long notificationId);
 }
